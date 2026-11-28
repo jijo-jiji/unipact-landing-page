@@ -41,6 +41,41 @@ html {
     }
 }
 
+/* Lenis does the smoothing once it is running; the browser's own would fight it. */
+html.lenis {
+    scroll-behavior: auto;
+}
+
+/* Lets height animate to and from "auto", which the FAQ open/close relies on. Browsers
+   without it simply open instantly. */
+:root {
+    interpolate-size: allow-keywords;
+}
+
+/* The line across the top that fills as you read down the page (components/motion). */
+.scroll-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 3px;
+    background: var(--cyan);
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-progress {
+        display: none;
+    }
+}
+
+/* Pictures that drift on scroll (see components/motion/engine.ts). The offset is a CSS
+   variable so it combines with, instead of replacing, an element's own transform. */
+[data-parallax] {
+    translate: 0 var(--py, 0px);
+}
+
 body {
     font-family: var(--font-body);
     background-color: var(--bg);

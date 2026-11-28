@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Outfit, Inter } from "next/font/google";
 import "./globals.css";
 import JsonLd from "@/components/site/JsonLd";
+import MotionProvider from "@/components/motion/MotionProvider";
+import MotionRoot from "@/components/motion/MotionRoot";
 import { siteSchema } from "@/lib/schema";
 
 const outfit = Outfit({
@@ -39,7 +41,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${outfit.variable} ${inter.variable}`}>
       <body>
         <JsonLd data={siteSchema} />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
+        <MotionRoot />
       </body>
     </html>
   );

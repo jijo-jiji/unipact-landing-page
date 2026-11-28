@@ -22,11 +22,8 @@ export default function StudentPage({ content }: { content: StudentPageContent }
       {/* The nav and footer stay in English; the page itself is Bahasa Malaysia. */}
       <main id="main" lang="ms">
         <LandingHero
-          title={
-            <>
-              {hero.title} <span>{hero.accent}</span>
-            </>
-          }
+          title={hero.title}
+          accent={hero.accent}
           text={hero.text}
           primary={{ label: "Daftar akaun pelajar", href: LINKS.joinStudent }}
           secondary={{ label: "Soalan lazim", href: "#faq" }}
@@ -38,7 +35,7 @@ export default function StudentPage({ content }: { content: StudentPageContent }
             <div className={ui.head}>
               <h2 className={ui.title}>Daripada daftar kepada bayaran dalam empat langkah</h2>
             </div>
-            <ol className={home.steps}>
+            <ol className={home.steps} data-steps>
               {STUDENT_STEPS.map(({ title, text }, i) => (
                 <li key={title} className={home.step}>
                   <span className={home.stepNumber} aria-hidden="true">

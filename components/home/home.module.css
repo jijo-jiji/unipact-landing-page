@@ -33,7 +33,7 @@
     text-wrap: balance;
 }
 
-.heroTitle span {
+.heroTitle .accent {
     color: var(--cyan-deep);
 }
 
@@ -147,6 +147,7 @@
 }
 
 .stats dt {
+    font-variant-numeric: tabular-nums;
     font-family: var(--font-heading);
     font-size: clamp(1.75rem, 3.2vw, 2.5rem);
     font-weight: 800;
@@ -434,6 +435,20 @@
     left: 17px;
     width: 1px;
     background: var(--border-strong);
+}
+
+/* The coloured line that fills over it as the step arrives (--fill is set by
+   components/motion/engine.ts; without it the line stays grey, as before). */
+.step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 44px;
+    bottom: 8px;
+    left: 17px;
+    width: 2px;
+    background: var(--cyan);
+    transform-origin: top;
+    transform: scaleY(var(--fill, 0));
 }
 
 .stepNumber {
@@ -934,6 +949,17 @@
         height: 1px;
     }
 
+    .step:not(:last-child)::after {
+        top: 17px;
+        bottom: auto;
+        left: 52px;
+        right: 16px;
+        width: auto;
+        height: 2px;
+        transform-origin: left;
+        transform: scaleX(var(--fill, 0));
+    }
+
     .afterSteps {
         margin-top: 3rem;
     }
@@ -1278,5 +1304,59 @@
     .faqOnWhite .faqItem,
     .faqOnWhite .faqItem:first-child {
         background: var(--bg);
+    }
+}
+
+/* FAQ: the answer opens and closes smoothly (Chromium; elsewhere it still just opens). */
+.faqItem::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition: block-size 0.3s ease, content-visibility 0.3s allow-discrete;
+}
+
+.faqItem[open]::details-content {
+    block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .faqItem::details-content {
+        transition: none;
+    }
+}
+
+/* Hero opening: the headline words rise out of their masks (see SplitWords), then the
+   rest follows, then the two phones settle in. CSS only, so nothing waits for a script.
+   Each element's start time is set inline. */
+@media (prefers-reduced-motion: no-preference) {
+    .intro {
+        animation: introIn 0.8s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+    }
+
+    .introWork {
+        animation: workIn 1.1s cubic-bezier(0.2, 0.7, 0.1, 1) 0.3s both;
+    }
+}
+
+@keyframes introIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes workIn {
+    from {
+        opacity: 0;
+        transform: translateY(56px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
     }
 }

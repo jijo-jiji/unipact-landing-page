@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { AnimatePresence, m } from "motion/react";
 import { ChevronRight, Menu, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { LINKS, NAV_LINKS } from "@/lib/site";
@@ -72,8 +73,17 @@ export default function SiteNav() {
         </button>
       </nav>
 
-      {open && (
-        <div id="site-menu" className={styles.menu}>
+      <AnimatePresence>
+        {open && (
+        <m.div
+          id="site-menu"
+          className={styles.menu}
+          data-lenis-prevent
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.22, ease: [0.2, 0.7, 0.1, 1] }}
+        >
           <div className="container">
             <ul className={styles.menuLinks}>
               {NAV_LINKS.map((link) => (
@@ -93,8 +103,9 @@ export default function SiteNav() {
               </a>
             </div>
           </div>
-        </div>
-      )}
+        </m.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

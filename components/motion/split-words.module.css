@@ -1,0 +1,31 @@
+/* Each word sits in a mask that clips it, so it rises into view from below the baseline.
+   The mask has a little extra room at the bottom (cancelled by the negative margin) so
+   descenders such as the tail of a "g" are not cut off. */
+.mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+}
+
+.word {
+    display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .word {
+        animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+        animation-delay: calc(var(--i) * 55ms + 80ms);
+    }
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(108%);
+    }
+
+    to {
+        transform: none;
+    }
+}

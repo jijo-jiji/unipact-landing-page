@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { m } from "motion/react";
 import styles from "./landing.module.css";
 
 export type Persona = {
@@ -15,6 +16,7 @@ export type Persona = {
 // Left and right arrow keys move between the tabs, as in a standard tab list.
 export default function PersonaTabs({ personas }: { personas: Persona[] }) {
   const [active, setActive] = useState(0);
+  const pillId = useId();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   function onKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
@@ -45,7 +47,14 @@ export default function PersonaTabs({ personas }: { personas: Persona[] }) {
             onClick={() => setActive(i)}
             onKeyDown={onKeyDown}
           >
-            {persona.tab}
+            {i === active && (
+              <m.span
+                layoutId={pillId}
+                className={styles.tabPill}
+                transition={{ type: "spring", stiffness: 520, damping: 40 }}
+              />
+            )}
+            <span className={styles.tabLabel}>{persona.tab}</span>
           </button>
         ))}
       </div>

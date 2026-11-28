@@ -98,11 +98,8 @@ export default function ClientsPage({ caseStudies = [] }: { caseStudies?: CaseSt
   return (
     <main id="main">
       <LandingHero
-        title={
-          <>
-            Ship high-calibre tech and video, and <span>cut agency costs by 70%</span>
-          </>
-        }
+        title="Ship high-calibre tech and video, and"
+        accent="cut agency costs by 70%"
         text="UniPact matches businesses in the US, UK, Singapore and beyond with the top 1% of vetted university developers and creators in Malaysia. Fixed-scope milestones, fluent English, and every payment held in escrow."
         primary={{ label: "Scope a project", href: "#contact" }}
         secondary={{ label: "Compare your options", href: "#compare" }}
@@ -118,6 +115,7 @@ export default function ClientsPage({ caseStudies = [] }: { caseStudies?: CaseSt
               height={700}
               sizes="460px"
               loading="lazy"
+              data-parallax="12"
               className={styles.visualWindow}
             />
             <Image
@@ -127,6 +125,7 @@ export default function ClientsPage({ caseStudies = [] }: { caseStudies?: CaseSt
               height={742}
               sizes="180px"
               loading="lazy"
+              data-parallax="34"
               className={styles.visualPhone}
             />
           </>

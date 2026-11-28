@@ -145,11 +145,8 @@ export default function SmePage() {
   return (
     <main id="main">
       <LandingHero
-        title={
-          <>
-            Viral short-form video for Malaysian SMEs, <span>with no agency lock-in</span>
-          </>
-        }
+        title="Viral short-form video for Malaysian SMEs,"
+        accent="with no agency lock-in"
         text="We match Malaysian business owners, TikTok Shop brands and clinics with verified university creators. Get 8–16 ready-to-post videos a month, on-site shooting and a 48–72 hour turnaround, at student rates and without a full-time marketing hire."
         primary={{ label: "Get a content squad", href: "#contact" }}
         secondary={{ label: "See the packages", href: "#packages" }}
@@ -164,6 +161,7 @@ export default function SmePage() {
               height={967}
               sizes="220px"
               loading="lazy"
+              data-parallax="16"
               className={`${styles.visualShoot} ${styles.visualShootBack}`}
             />
             <Image
@@ -173,6 +171,7 @@ export default function SmePage() {
               height={967}
               sizes="220px"
               loading="lazy"
+              data-parallax="36"
               className={`${styles.visualShoot} ${styles.visualShootFront}`}
             />
           </>

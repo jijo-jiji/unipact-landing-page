@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ChevronDown, CircleCheck } from "lucide-react";
 import ContactForm from "@/components/site/ContactForm";
+import SplitWords from "@/components/motion/SplitWords";
 import ui from "@/components/site/ui.module.css";
 import home from "@/components/home/home.module.css";
 import styles from "./landing.module.css";
@@ -10,13 +11,16 @@ import styles from "./landing.module.css";
 
 export function LandingHero({
   title,
+  accent,
   text,
   primary,
   secondary,
   ticks,
   visual,
 }: {
-  title: ReactNode;
+  title: string;
+  /** The last part of the headline, set in the accent colour. */
+  accent?: string;
   text: string;
   primary: { label: string; href: string };
   secondary: { label: string; href: string };
@@ -28,9 +32,15 @@ export function LandingHero({
     <section className={styles.hero}>
       <div className={`container ${styles.heroInner} ${visual ? styles.heroWithVisual : ""}`}>
         <div>
-          <h1 className={styles.title}>{title}</h1>
-          <p className={home.heroText}>{text}</p>
-          <div className={home.heroActions}>
+          <h1 className={styles.title}>
+            <SplitWords
+              segments={[{ text: title }, ...(accent ? [{ text: accent, className: styles.accent }] : [])]}
+            />
+          </h1>
+          <p className={`${home.heroText} ${home.intro}`} style={{ animationDelay: "0.55s" }}>
+            {text}
+          </p>
+          <div className={`${home.heroActions} ${home.intro}`} style={{ animationDelay: "0.65s" }}>
             <a href={primary.href} className={`${ui.btn} ${ui.btnNavy} ${ui.btnLg}`}>
               {primary.label}
             </a>
@@ -38,7 +48,7 @@ export function LandingHero({
               {secondary.label}
             </a>
           </div>
-          <ul className={home.heroTrust}>
+          <ul className={`${home.heroTrust} ${home.intro}`} style={{ animationDelay: "0.75s" }}>
             {ticks.map((tick) => (
               <li key={tick}>
                 <CircleCheck size={16} aria-hidden="true" /> {tick}
@@ -47,7 +57,7 @@ export function LandingHero({
           </ul>
         </div>
         {visual ? (
-          <div className={styles.heroVisual} aria-hidden="true">
+          <div className={`${styles.heroVisual} ${home.introWork}`} aria-hidden="true">
             {visual}
           </div>
         ) : null}

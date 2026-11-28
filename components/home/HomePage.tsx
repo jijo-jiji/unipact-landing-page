@@ -5,6 +5,7 @@ import ContactForm from "@/components/site/ContactForm";
 import WorkScreenshot from "@/components/site/WorkScreenshot";
 import ProtectionsRow from "./ProtectionsRow";
 import VideoStill from "./VideoStill";
+import SplitWords from "@/components/motion/SplitWords";
 import { LINKS } from "@/lib/site";
 import type { CaseStudy } from "@/lib/sanity/queries";
 import ui from "@/components/site/ui.module.css";
@@ -196,33 +197,38 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
   return (
     <main id="main">
       {/* Hero: the offer, with the delivered work straight underneath */}
-      <section className={styles.hero}>
+      <section className={styles.hero} data-tilt-zone>
         <div className={`container ${styles.heroGrid}`}>
           <div className={styles.heroCopy}>
             <h1 className={styles.heroTitle}>
-              Get your project built by a <span>vetted student team</span>
+              <SplitWords
+                segments={[
+                  { text: "Get your project built by a " },
+                  { text: "vetted student team", className: styles.accent },
+                ]}
+              />
             </h1>
-            <p className={styles.heroText}>
+            <p className={`${styles.heroText} ${styles.intro}`} style={{ animationDelay: "0.55s" }}>
               Websites, business systems and social media content, built by verified university students and managed
               by UniPact. Your team is proposed within 48 hours, and you pay milestone by milestone as you accept the
               work.
             </p>
-            <div className={styles.heroActions}>
-              <a href={LINKS.postProject} className={`${ui.btn} ${ui.btnNavy} ${ui.btnLg}`}>
+            <div className={`${styles.heroActions} ${styles.intro}`} style={{ animationDelay: "0.65s" }}>
+              <a href={LINKS.postProject} className={`${ui.btn} ${ui.btnNavy} ${ui.btnLg}`} data-magnetic>
                 Post a project
               </a>
               <Link href="/#contact" className={`${ui.btn} ${ui.btnSecondary} ${ui.btnLg}`}>
                 Talk to us
               </Link>
             </div>
-            <ul className={styles.heroTrust}>
+            <ul className={`${styles.heroTrust} ${styles.intro}`} style={{ animationDelay: "0.75s" }}>
               {["Free to post", "Team proposed in 48 hours", "Pay only for work you accept"].map((t) => (
                 <li key={t}>
                   <CircleCheck size={16} aria-hidden="true" /> {t}
                 </li>
               ))}
             </ul>
-            <p className={styles.heroStudent}>
+            <p className={`${styles.heroStudent} ${styles.intro}`} style={{ animationDelay: "0.85s" }}>
               Student looking for paid work?{" "}
               <Link href="/#students" className={ui.textLink}>
                 See how to join
@@ -233,7 +239,7 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
           {/* Two phone screens, one for each service: the camera rig from the team's own
               on-site shoot behind, and the CRM a team delivered in front (an agent's email is
               masked). Decorative. Shown from 1200px wide only (see home.module.css). */}
-          <div className={styles.heroWork} aria-hidden="true">
+          <div className={`${styles.heroWork} ${styles.introWork}`} aria-hidden="true">
             <Image
               src="/photos/shoot-rig.webp"
               alt=""
@@ -241,6 +247,8 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
               height={967}
               sizes="240px"
               loading="lazy"
+              data-parallax="16"
+              data-tilt="1"
               className={`${styles.heroPhone} ${styles.heroPhoneBack}`}
             />
             <Image
@@ -250,6 +258,8 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
               height={742}
               sizes="240px"
               loading="lazy"
+              data-parallax="40"
+              data-tilt="1.7"
               className={`${styles.heroPhone} ${styles.heroPhoneFront}`}
             />
           </div>
@@ -259,7 +269,7 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
       {/* Proof, straight after the hero, on a full-width navy band */}
       <section id="proof" className={`${ui.section} ${styles.navyBand}`}>
         <div className="container">
-          <div className={styles.proofHead}>
+          <div className={styles.proofHead} data-reading>
             <h2>{proofTitle}</h2>
             <p>{proofText}</p>
           </div>
@@ -267,14 +277,14 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
           <dl className={styles.stats}>
             {proofStats.map(({ value, label }) => (
               <div key={label}>
-                <dt>{value}</dt>
+                <dt data-countup>{value}</dt>
                 <dd>{label}</dd>
               </div>
             ))}
           </dl>
 
           {study ? null : (
-            <figure className={styles.proofFigure}>
+            <figure className={styles.proofFigure} data-unmask>
               <WorkScreenshot
                 name="crm-performance"
                 wideHeight={877}
@@ -358,6 +368,7 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
               <article key={name} className={styles.showcaseCard}>
                 <div
                   className={`${styles.showcaseStage} ${stage === "video" ? styles.showcaseStageCyan : styles.showcaseStageNavy}`}
+                  data-unmask
                 >
                   {stage === "video" ? (
                     <>
@@ -367,6 +378,7 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
                         width={540}
                         height={967}
                         sizes="170px"
+                        data-parallax="14"
                         className={`${styles.showcasePhone} ${styles.showcasePhoneBack}`}
                       />
                       <Image
@@ -375,6 +387,7 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
                         width={540}
                         height={967}
                         sizes="170px"
+                        data-parallax="30"
                         className={`${styles.showcasePhone} ${styles.showcasePhoneFront}`}
                       />
                     </>
@@ -394,6 +407,7 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
                         width={517}
                         height={742}
                         sizes="150px"
+                        data-parallax="26"
                         className={`${styles.showcasePhone} ${styles.showcasePhoneCrm}`}
                       />
                     </>
@@ -420,7 +434,7 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
           <div className={ui.head}>
             <h2 className={ui.title}>From brief to finished work in four steps</h2>
           </div>
-          <ol className={styles.steps}>
+          <ol className={styles.steps} data-steps>
             {STEPS.map(({ title, text }, i) => (
               <li key={title} className={styles.step}>
                 <span className={styles.stepNumber} aria-hidden="true">
@@ -462,6 +476,7 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
               width={1280}
               height={721}
               sizes="(min-width: 1024px) 640px, 100vw"
+              data-unmask
               className={styles.teamPhoto}
             />
           </figure>
@@ -479,7 +494,7 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
             </p>
           </div>
 
-          <ol className={styles.escrow}>
+          <ol className={styles.escrow} data-sequence>
             {ESCROW.map(({ title, text }, i) => (
               <li key={title}>
                 <span className={styles.escrowNumber} aria-hidden="true">
@@ -606,6 +621,7 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
               width={1400}
               height={1261}
               sizes="(min-width: 1024px) 460px, 100vw"
+              data-unmask
               className={styles.contactPhoto}
             />
           </figure>

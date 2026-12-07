@@ -11,17 +11,17 @@ import styles from "./demo.module.css";
 // put behind a "Redirect Notice"). The claims follow the vault's offer.md: an app the company's own salespeople
 // use, a free trial for their team, no monthly price on the page.
 const PATH = "/demo/kitchen-cabinet";
-const TITLE = "Kitchen Cabinet Visualizer: demo | UniPact";
+const TITLE = "Static Trace: the kitchen visualizer app (demo) | UniPact";
 const DESCRIPTION =
-  "An app for kitchen cabinet salespeople: photograph the client's kitchen and, about a minute later, show it with new cabinets in the colour and style they pick. Measure, design in 3D and send the quote on WhatsApp.";
+  "Static Trace is an app for kitchen cabinet salespeople: photograph the client's kitchen and, about a minute later, show it with new cabinets in the colour and style they pick. Measure, design in 3D and send the quote on WhatsApp.";
 const VIDEO = "/videos/kitchen-cabinet-visualizer.mp4";
 const POSTER = "/videos/kitchen-cabinet-visualizer.webp";
 
 // The founder's business line, the same number as in every UniPact email signature.
 const WHATSAPP = `https://wa.me/60133474009?text=${encodeURIComponent(
-  "Hi UniPact, I watched the Kitchen Cabinet Visualizer demo. I'd like a free trial for our team.",
+  "Hi UniPact, I watched the Static Trace demo. I'd like a free trial for our team.",
 )}`;
-const EMAIL = "mailto:azizi.sahari@unipact.com.my?subject=Kitchen%20Cabinet%20Visualizer%20trial";
+const EMAIL = "mailto:azizi.sahari@unipact.com.my?subject=Static%20Trace%20trial";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
-  name: "Kitchen Cabinet Visualizer demo",
+  name: "Static Trace: kitchen visualizer app demo",
   description: DESCRIPTION,
   thumbnailUrl: `${SITE_URL}${POSTER}`,
   contentUrl: `${SITE_URL}${VIDEO}`,
@@ -78,10 +78,10 @@ export default function KitchenCabinetDemoPage() {
           </div>
 
           <div className={styles.copy}>
-            <p className={`${ui.badge} ${ui.badgeInfo}`}>Demo · 83 seconds</p>
+            <p className={`${ui.badge} ${ui.badgeInfo}`}>Static Trace · 83-second demo</p>
             <h1 className={styles.title}>Show your client their new kitchen before they leave the showroom</h1>
             <p className={styles.lead}>
-              The Kitchen Cabinet Visualizer is an app your own salespeople use on their phone. No designer, no waiting
+              Static Trace is an app your own salespeople use on their phone. No designer, no waiting
               days for drawings.
             </p>
             <ol className={styles.steps}>

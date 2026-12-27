@@ -170,17 +170,25 @@ const DELIVERED: Delivered[] = [
   },
 ];
 
-// Pictures are 1040 x 650 (16:10). The tuition app's teacher names are blanked out and its
-// sidebar, which names the centre, is cropped off. The video item uses a frame from the shoot.
+// The furthest along, so it leads the in-progress list with its own demo. The centre is not
+// named: the demo runs on a made-up centre, "Pusat Tuisyen Contoh".
+const TUITION = {
+  title: "Tuition centre operations",
+  text: "Moving a tuition centre’s scheduling, records and admin off pen and paper. Sign-ups, classes, attendance, fees and receipts all sit in one system.",
+  note: "The app as built so far, shown with a sample centre and made-up names and figures.",
+  demo: {
+    title: "Tuition centre demo",
+    seconds: 44,
+    label:
+      "Animated demo of the tuition centre system. A pile of paper forms becomes one app. A parent signs her daughter up on a phone, and staff pick a class and approve her. The student checks in to class with a code, and staff see it on the attendance list. Staff record the payment, and the receipt goes to her mother on WhatsApp.",
+    alt: "The tuition centre system on a laptop, showing a fee receipt, and the same receipt as a WhatsApp message on a parent’s phone.",
+    video: { src: "/videos/tuition-demo.mp4", still: "/videos/tuition-demo.webp", width: 1440, height: 810 },
+    phone: { src: "/videos/tuition-demo-tall.mp4", still: "/videos/tuition-demo-tall.webp", width: 720, height: 1280 },
+  } satisfies Demo,
+};
+
+// Pictures are 1040 x 650 (16:10). The video item uses a frame from the shoot.
 const PIPELINE: (Point & { image?: { src: string; alt: string }; video?: { src: string; seconds: number } })[] = [
-  {
-    title: "Tuition centre operations",
-    text: "Moving a tuition centre’s scheduling, records and admin off pen and paper.",
-    image: {
-      src: "/work/tuition-timetable.webp",
-      alt: "The tuition centre app's weekly timetable: class cards with each room's capacity, one marked full and one over capacity.",
-    },
-  },
   {
     title: "Interior visualisation app",
     text: "A tablet app for designers: map the client’s room, design the cabinets in 3D with live pricing, and send the cut list to the factory.",
@@ -337,6 +345,17 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
           <div className={styles.pipeline}>
             <h3>Also in progress</h3>
             <ul>
+              <li className={styles.pipelineLead}>
+                <div data-unmask>
+                  <DemoVideo {...TUITION.demo} />
+                </div>
+                <div>
+                  <span className={styles.pipelineTag}>In development</span>
+                  <p className={styles.pipelineTitle}>{TUITION.title}</p>
+                  <p className={styles.pipelineText}>{TUITION.text}</p>
+                  <p className={styles.deliveredNote}>{TUITION.note}</p>
+                </div>
+              </li>
               {PIPELINE.map(({ title, text, image, video }) => (
                 <li key={title} className={image ? styles.pipelineWithShot : undefined}>
                   {image && video ? (
@@ -345,7 +364,7 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
                       src={video.src}
                       alt={image.alt}
                       seconds={video.seconds}
-                      sizes="(min-width: 768px) 340px, 128px"
+                      sizes="(min-width: 768px) 540px, 128px"
                     />
                   ) : image ? (
                     <div className={styles.pipelineMedia}>
@@ -354,7 +373,7 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
                         alt={image.alt}
                         width={1040}
                         height={650}
-                        sizes="(min-width: 768px) 340px, 128px"
+                        sizes="(min-width: 768px) 540px, 128px"
                         className={styles.pipelineShot}
                       />
                     </div>

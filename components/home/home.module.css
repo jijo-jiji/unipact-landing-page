@@ -190,6 +190,16 @@
     line-height: 1.5;
 }
 
+/* The first in-progress item: its demo video, then the story, side by side from 768px. */
+.pipelineLead {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.pipelineLead > div {
+    min-width: 0;
+}
+
 /* A screenshot above each in-progress item (on phones, beside the title). */
 .pipelineShot {
     display: block;
@@ -869,8 +879,15 @@
     }
 
     .pipeline ul {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3rem;
+    }
+
+    .pipelineLead {
+        grid-column: 1 / -1;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
         gap: 2.5rem;
+        align-items: center;
     }
 
     .navyBand ul.delivered {

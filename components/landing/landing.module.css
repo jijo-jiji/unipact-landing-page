@@ -522,12 +522,18 @@
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 10;
-    margin-bottom: 1.25rem;
     border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border-radius: 16px;
     background: var(--bg);
     object-fit: cover;
     object-position: top;
+}
+
+/* Which project the picture or video is from. */
+.capability .capabilityNote {
+    margin: 0.625rem 0 1.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
 }
 
 .capability h3 {
@@ -561,20 +567,18 @@
     font-weight: 500;
 }
 
-.buildFigure {
+/* Two delivered systems as demo videos, side by side from 900px. */
+.buildDemos {
+    display: grid;
+    gap: 2.5rem;
     margin-top: 3.5rem;
 }
 
-.buildShot {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    background: #fbf8f3;
+.buildDemos figure {
+    min-width: 0;
 }
 
-.buildFigure figcaption {
+.buildDemos figcaption {
     max-width: 40rem;
     margin-top: 0.75rem;
     color: var(--text-muted);
@@ -697,6 +701,11 @@
 
     .capabilities {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 2rem;
+    }
+
+    .buildDemos {
+        grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
         gap: 2rem;
     }
 }

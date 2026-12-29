@@ -32,7 +32,8 @@ export default function VideoControls({
   playing: boolean;
   muted: boolean;
   onTogglePlay: () => void;
-  onToggleSound: () => void;
+  /** Left out when the video has no sound; the button is then not shown. */
+  onToggleSound?: () => void;
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLInputElement>(null);
@@ -214,14 +215,16 @@ export default function VideoControls({
         <span className={styles.time}>
           <span ref={timeRef}>0:00</span> / {clock(seconds)}
         </span>
-        <button
-          type="button"
-          className={`${styles.button} ${styles.sound}`}
-          onClick={onToggleSound}
-          aria-label={muted ? `Turn on sound: ${title}` : `Turn off sound: ${title}`}
-        >
-          {muted ? <VolumeX size={20} aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}
-        </button>
+        {onToggleSound ? (
+          <button
+            type="button"
+            className={`${styles.button} ${styles.sound}`}
+            onClick={onToggleSound}
+            aria-label={muted ? `Turn on sound: ${title}` : `Turn off sound: ${title}`}
+          >
+            {muted ? <VolumeX size={20} aria-hidden="true" /> : <Volume2 size={20} aria-hidden="true" />}
+          </button>
+        ) : null}
       </div>
     </div>
   );

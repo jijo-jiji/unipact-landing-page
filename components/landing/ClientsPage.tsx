@@ -53,7 +53,7 @@ const CAPABILITIES = [
     name: "Full-stack web and mobile MVPs",
     image: {
       src: "/work/interior-studio.webp",
-      alt: "A tablet app UniPact is building for interior designers: a cabinet designed in 3D, with its price worked out live.",
+      alt: "Static Trace, UniPact’s app for kitchen cabinet makers, now in pilot: a cabinet designed in 3D, with its price worked out live.",
     },
     text: "From Figma designs to live production. SaaS MVPs, customer dashboards and cross-platform apps, without full-time payroll.",
     tags: ["React / Next.js", "Node.js / Express", "Python / FastAPI", "Flutter", "PostgreSQL / Supabase"],
@@ -71,7 +71,7 @@ const CAPABILITIES = [
     name: "Internal tools and automation",
     image: {
       src: "/work/tuition-timetable.webp",
-      alt: "The timetable in a scheduling and records system UniPact is building for a tuition centre. Teachers' names are hidden.",
+      alt: "The timetable in a scheduling and records system UniPact built for a tuition centre. Teachers' names are hidden.",
     },
     text: "Custom scrapers, CRM integrations, Zapier and Make automations, and AI integrations that remove hundreds of hours of manual work.",
     tags: ["Web scraping", "OpenAI / Claude APIs", "CRM pipelines", "Automated invoicing", "Data pipelines"],

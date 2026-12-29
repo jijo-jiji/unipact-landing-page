@@ -190,14 +190,18 @@
     line-height: 1.5;
 }
 
-/* The first in-progress item: its demo video, then the story, side by side from 768px. */
-.pipelineLead {
-    display: grid;
-    gap: 1.25rem;
+.pipelineDemo {
+    margin-bottom: 1rem;
 }
 
-.pipelineLead > div {
-    min-width: 0;
+.pipelineLink {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.25rem 0;
+    color: #8fdcf8;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-underline-offset: 3px;
 }
 
 /* A screenshot above each in-progress item (on phones, beside the title). */
@@ -343,6 +347,11 @@
 
 .delivered li > div {
     min-width: 0;
+}
+
+/* A wide video takes the whole row, with the story beside it from 768px. */
+.delivered .deliveredWide {
+    grid-column: 1 / -1;
 }
 
 .deliveredNote {
@@ -883,8 +892,7 @@
         gap: 3rem;
     }
 
-    .pipelineLead {
-        grid-column: 1 / -1;
+    .delivered .deliveredWide {
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
         gap: 2.5rem;
         align-items: center;

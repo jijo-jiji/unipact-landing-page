@@ -18,6 +18,8 @@ export type Demo = {
   video: Version;
   /** A taller version for phones, when the wide one's captions would be too small to read. */
   phone?: Version;
+  /** The video has no sound, so leave out the sound button. */
+  silent?: boolean;
 };
 
 // The same width is in demo-video.module.css.
@@ -25,7 +27,7 @@ const PHONE = "(max-width: 699px)";
 
 // An animated demo of something a UniPact team delivered: the real thing, recorded on
 // made-up names and numbers. The still on top fades out once the video is really playing.
-export default function DemoVideo({ title, seconds, label, alt, video, phone }: Demo) {
+export default function DemoVideo({ title, seconds, label, alt, video, phone, silent }: Demo) {
   const { ref, playing, setPlaying, muted, setMuted, togglePlay, toggleSound } = useAmbientVideo();
   const [started, setStarted] = useState(false);
   const twoVersions = Boolean(phone);
@@ -85,7 +87,7 @@ export default function DemoVideo({ title, seconds, label, alt, video, phone }: 
         playing={playing}
         muted={muted}
         onTogglePlay={togglePlay}
-        onToggleSound={toggleSound}
+        onToggleSound={silent ? undefined : toggleSound}
       />
     </div>
   );

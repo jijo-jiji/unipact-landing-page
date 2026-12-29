@@ -21,6 +21,9 @@ const nextConfig: NextConfig = {
       // out of the index. The :city segment also catches their .html variants.
       { source: "/hire-student-software-developers-in-:city", destination: "/clients", permanent: true },
       { source: "/student-digital-marketing-freelancers-in-:city", destination: "/clients", permanent: true },
+      // Static Trace has its own site, and the demo video is on it. Our kitchen-cabinet emails link to this
+      // address, so the redirect has to stay. The .mp4 stays in public/videos too: the first emails linked to it.
+      { source: "/demo/kitchen-cabinet", destination: "https://statictrace.unipact.my/#demo", permanent: false },
       { source: "/privacy-policy.html", destination: "/privacy-policy", permanent: true },
       { source: "/terms.html", destination: "/terms", permanent: true },
     ];

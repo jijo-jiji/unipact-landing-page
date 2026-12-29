@@ -2,13 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { CaseStudy } from "@/lib/sanity/queries";
-import WorkScreenshot from "@/components/site/WorkScreenshot";
+import DemoVideo from "@/components/home/DemoVideo";
 import ui from "@/components/site/ui.module.css";
 import home from "@/components/home/home.module.css";
 import { DotList, LandingContact, LandingFaq, LandingHero, SectionHead } from "./parts";
 import styles from "./landing.module.css";
 import { CLIENTS_FAQS as FAQS } from "@/lib/faqs";
 import { CLIPS, clipPoster } from "@/lib/clips";
+import { CRM_DEMO, STATIC_TRACE_DEMO, TUITION_DEMO } from "@/lib/demos";
 
 const OPTIONS = [
   {
@@ -47,14 +48,12 @@ const OPTIONS = [
   },
 ];
 
-// Each picture is a real UniPact project of that kind.
+// Each picture or video is a real UniPact project of that kind, named in its note.
 const CAPABILITIES = [
   {
     name: "Full-stack web and mobile MVPs",
-    image: {
-      src: "/work/interior-studio.webp",
-      alt: "Static Trace, UniPact’s app for kitchen cabinet makers, now in pilot: a cabinet designed in 3D, with its price worked out live.",
-    },
+    demo: STATIC_TRACE_DEMO,
+    note: "Static Trace, our sales app for kitchen cabinet makers. Now in pilot.",
     text: "From Figma designs to live production. SaaS MVPs, customer dashboards and cross-platform apps, without full-time payroll.",
     tags: ["React / Next.js", "Node.js / Express", "Python / FastAPI", "Flutter", "PostgreSQL / Supabase"],
   },
@@ -64,15 +63,17 @@ const CAPABILITIES = [
       src: "/work/product-video.webp",
       alt: "A frame from a product video made for a Malaysian software company: a man in a green polo shirt being interviewed in an office.",
     },
+    note: "From a run of product videos for a Malaysian software company.",
     text: "High-retention editing for TikTok, Instagram Reels and YouTube Shorts: dynamic captions, motion hooks, b-roll pacing and sound design for Western audiences.",
     tags: ["Premiere Pro", "After Effects", "CapCut Pro", "Motion graphics", "YouTube long-form"],
   },
   {
     name: "Internal tools and automation",
     image: {
-      src: "/work/tuition-timetable.webp",
-      alt: "The timetable in a scheduling and records system UniPact built for a tuition centre. Teachers' names are hidden.",
+      src: "/work/tuition-attendance.webp",
+      alt: "The tuition centre system: a class attendance list on a laptop, and a student’s check-in confirmed on a phone.",
     },
+    note: "The system we delivered to a Malaysian tuition centre, with made-up names.",
     text: "Custom scrapers, CRM integrations, Zapier and Make automations, and AI integrations that remove hundreds of hours of manual work.",
     tags: ["Web scraping", "OpenAI / Claude APIs", "CRM pipelines", "Automated invoicing", "Data pipelines"],
   },
@@ -92,7 +93,7 @@ const STEPS = [
 ];
 
 export default function ClientsPage({ caseStudies = [] }: { caseStudies?: CaseStudy[] }) {
-  // A case study published in the CMS replaces the built-in CRM screenshot.
+  // A case study published in the CMS replaces the built-in CRM demo.
   const study = caseStudies[0];
 
   return (
@@ -157,20 +158,25 @@ export default function ClientsPage({ caseStudies = [] }: { caseStudies?: CaseSt
       <section id="build" className={`${ui.section} ${ui.sectionWhite}`}>
         <div className="container">
           <SectionHead
-            title="What our talent builds for overseas clients"
+            title="What our talent builds"
             lead="Every developer and creator is vetted through technical assessments and portfolio reviews, from Malaysia's top STEM universities."
           />
           <ul className={styles.capabilities}>
-            {CAPABILITIES.map(({ name, image, text, tags }) => (
+            {CAPABILITIES.map(({ name, image, demo, note, text, tags }) => (
               <li key={name} className={styles.capability}>
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  width={1040}
-                  height={650}
-                  sizes="(min-width: 1200px) 370px, (min-width: 900px) 30vw, 100vw"
-                  className={styles.capabilityShot}
-                />
+                {demo ? (
+                  <DemoVideo {...demo} />
+                ) : (
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    width={1040}
+                    height={650}
+                    sizes="(min-width: 1200px) 370px, (min-width: 900px) 30vw, 100vw"
+                    className={styles.capabilityShot}
+                  />
+                )}
+                <p className={styles.capabilityNote}>{note}</p>
                 <h3>{name}</h3>
                 <p>{text}</p>
                 <ul className={styles.tags}>
@@ -181,20 +187,24 @@ export default function ClientsPage({ caseStudies = [] }: { caseStudies?: CaseSt
               </li>
             ))}
           </ul>
-          {study ? null : (
-            <figure className={styles.buildFigure}>
-              <WorkScreenshot
-                name="crm-performance"
-                wideHeight={877}
-                className={styles.buildShot}
-                alt="The CRM's Performance screen: totals of leads assigned, pending, called, and reached by WhatsApp and SMS, above a table of each agent's figures."
-              />
+          <div className={styles.buildDemos}>
+            {study ? null : (
+              <figure>
+                <DemoVideo {...CRM_DEMO} />
+                <figcaption>
+                  Delivered: the sales CRM a financial consulting agency went live with 7 days after the brief. The real
+                  app, running on sample names and numbers.
+                </figcaption>
+              </figure>
+            )}
+            <figure>
+              <DemoVideo {...TUITION_DEMO} />
               <figcaption>
-                Built by a UniPact team: the sales CRM a financial consulting agency went live with 7 days after the
-                brief. Names are hidden.
+                Delivered: one system for a Malaysian tuition centre&rsquo;s sign-ups, classes, attendance, fees and
+                receipts. Shown with a sample centre and made-up names and figures.
               </figcaption>
             </figure>
-          )}
+          </div>
           <Link href="/sme#videos" className={styles.videoPreview}>
             <span className={styles.videoPreviewText}>
               <strong>See our creators&rsquo; video work</strong>

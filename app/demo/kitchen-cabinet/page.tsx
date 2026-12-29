@@ -9,7 +9,9 @@ import styles from "./demo.module.css";
 
 // The page our kitchen-cabinet outreach emails link to (it replaced a link straight to the .mp4, which Gmail
 // put behind a "Redirect Notice"). The claims follow the vault's offer.md: an app the company's own salespeople
-// use, a free trial for their team, no monthly price on the page.
+// use, a free trial for their team, no monthly price on the page. The trial terms and features follow the app's
+// own site, statictrace.unipact.my. The emails promise "an 83-second demo" here, so keep that video on the page.
+const APP_SITE = "https://statictrace.unipact.my/";
 const PATH = "/demo/kitchen-cabinet";
 const TITLE = "Static Trace: the kitchen visualizer app (demo) | UniPact";
 const DESCRIPTION =
@@ -52,7 +54,8 @@ const jsonLd = {
 const STEPS = [
   "Your salesperson takes a photo of the client's old kitchen.",
   "About a minute later the client sees the same kitchen with new cabinets, in the colour and style they pick.",
-  "From the same app, measure the wall, design the cabinets in 3D and send the quote on WhatsApp.",
+  "From the same app, measure the walls and design the cabinets in 3D. The price follows from your own price list.",
+  "Send one WhatsApp link with the 3D design, the pictures and the quote PDF, under your company's name.",
 ];
 
 export default function KitchenCabinetDemoPage() {
@@ -75,14 +78,17 @@ export default function KitchenCabinetDemoPage() {
             >
               <a href={VIDEO}>Watch the demo video</a>
             </video>
+            <p className={styles.videoNote}>
+              Filmed on an earlier version, before the app was named Static Trace. Some screens look different now.
+            </p>
           </div>
 
           <div className={styles.copy}>
-            <p className={`${ui.badge} ${ui.badgeInfo}`}>Static Trace · 83-second demo</p>
+            <p className={`${ui.badge} ${ui.badgeInfo}`}>Static Trace · Now in pilot · 83-second demo</p>
             <h1 className={styles.title}>Show your client their new kitchen before they leave the showroom</h1>
             <p className={styles.lead}>
-              Static Trace is an app your own salespeople use on their phone. No designer, no waiting
-              days for drawings.
+              Static Trace is an app your own salespeople use on a phone or tablet, in the showroom or at the
+              client&rsquo;s home. No waiting days for drawings.
             </p>
             <ol className={styles.steps}>
               {STEPS.map((step) => (
@@ -90,7 +96,8 @@ export default function KitchenCabinetDemoPage() {
               ))}
             </ol>
             <p className={styles.offer}>
-              Try it free with your sales team. We can show it in 15 minutes at your showroom or on a call.
+              Try it free with your sales team for 14 days, with 20 AI pictures. No card needed. We can show it in
+              15 minutes at your showroom or on a call.
             </p>
             <div className={styles.actions}>
               <a href={WHATSAPP} className={`${ui.btn} ${ui.btnCyan} ${ui.btnLg}`} target="_blank" rel="noopener noreferrer">
@@ -100,6 +107,9 @@ export default function KitchenCabinetDemoPage() {
                 Email us
               </a>
             </div>
+            <p className={styles.more}>
+              <a href={APP_SITE}>See everything the app does</a>
+            </p>
           </div>
         </div>
       </main>

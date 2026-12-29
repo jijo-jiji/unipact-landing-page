@@ -135,10 +135,13 @@ type Delivered = {
   /** What in the video is not the client's own. */
   note: string;
   demo: Demo;
+  /** For a wide video: a row of its own, with the story beside it. */
+  wide?: boolean;
 };
 
 // The bank is not named on this site, so the RSVP demo runs on a made-up event. The invite's
-// real couple, family, venue and date are all replaced.
+// real couple, family, venue and date are all replaced. The tuition centre is not named: its
+// demo runs on a made-up centre, "Pusat Tuisyen Contoh".
 const DELIVERED: Delivered[] = [
   {
     title: "Event RSVP and check-in system",
@@ -168,37 +171,55 @@ const DELIVERED: Delivered[] = [
       video: { src: "/videos/wedding-demo.mp4", still: "/videos/wedding-demo.webp", width: 864, height: 1080 },
     },
   },
+  {
+    title: "Tuition centre operations",
+    client: "A Malaysian tuition centre",
+    text: "Moved the centre’s scheduling, records and admin off pen and paper. Sign-ups, classes, attendance, fees and receipts all sit in one system.",
+    note: "The real system, shown with a sample centre and made-up names and figures.",
+    wide: true,
+    demo: {
+      title: "Tuition centre demo",
+      seconds: 44,
+      label:
+        "Animated demo of the tuition centre system. A pile of paper forms becomes one app. A parent signs her daughter up on a phone, and staff pick a class and approve her. The student checks in to class with a code, and staff see it on the attendance list. Staff record the payment, and the receipt goes to her mother on WhatsApp.",
+      alt: "The tuition centre system on a laptop, showing a fee receipt, and the same receipt as a WhatsApp message on a parent’s phone.",
+      video: { src: "/videos/tuition-demo.mp4", still: "/videos/tuition-demo.webp", width: 1440, height: 810 },
+      phone: { src: "/videos/tuition-demo-tall.mp4", still: "/videos/tuition-demo-tall.webp", width: 720, height: 1280 },
+    },
+  },
 ];
 
-// The furthest along, so it leads the in-progress list with its own demo. The centre is not
-// named: the demo runs on a made-up centre, "Pusat Tuisyen Contoh".
-const TUITION = {
-  title: "Tuition centre operations",
-  text: "Moving a tuition centre’s scheduling, records and admin off pen and paper. Sign-ups, classes, attendance, fees and receipts all sit in one system.",
-  note: "The app as built so far, shown with a sample centre and made-up names and figures.",
-  demo: {
-    title: "Tuition centre demo",
-    seconds: 44,
-    label:
-      "Animated demo of the tuition centre system. A pile of paper forms becomes one app. A parent signs her daughter up on a phone, and staff pick a class and approve her. The student checks in to class with a code, and staff see it on the attendance list. Staff record the payment, and the receipt goes to her mother on WhatsApp.",
-    alt: "The tuition centre system on a laptop, showing a fee receipt, and the same receipt as a WhatsApp message on a parent’s phone.",
-    video: { src: "/videos/tuition-demo.mp4", still: "/videos/tuition-demo.webp", width: 1440, height: 810 },
-    phone: { src: "/videos/tuition-demo-tall.mp4", still: "/videos/tuition-demo-tall.webp", width: 720, height: 1280 },
-  } satisfies Demo,
+// UniPact's own app. The video is the opening animation from its site, statictrace.unipact.my.
+const STATIC_TRACE_DEMO: Demo = {
+  title: "Static Trace demo",
+  seconds: 9,
+  silent: true,
+  label:
+    "Animated demo of Static Trace. The back wall of an old wooden kitchen is traced and measured at 3,260 mm. The picture then changes to the same kitchen with navy doors, a marble-look top and brass handles.",
+  alt: "One kitchen, half changed: new navy cabinets on the left, the old wooden ones on the right.",
+  video: { src: "/videos/static-trace-demo.mp4", still: "/videos/static-trace-demo.webp", width: 1280, height: 800 },
 };
 
-// Pictures are 1040 x 650 (16:10). The video item uses a frame from the shoot.
-const PIPELINE: (Point & { image?: { src: string; alt: string }; video?: { src: string; seconds: number } })[] = [
+type InProgress = Point & {
+  status: string;
+  demo?: Demo;
+  link?: { href: string; label: string };
+  image?: { src: string; alt: string };
+  video?: { src: string; seconds: number };
+};
+
+// Pictures and videos are 16:10. The product video item uses a frame from the shoot.
+const PIPELINE: InProgress[] = [
   {
-    title: "Interior visualisation app",
-    text: "A tablet app for designers: map the client’s room, design the cabinets in 3D with live pricing, and send the cut list to the factory.",
-    image: {
-      src: "/work/interior-studio.webp",
-      alt: "The interior design app's 3D studio: a wooden base cabinet and a wall cabinet in a room, with a panel of finishes to choose from.",
-    },
+    title: "Static Trace",
+    status: "Pilot",
+    text: "A sales app for kitchen cabinet makers: measure the walls, design the cabinets in 3D, show the client an AI picture of their own kitchen and send the quote on WhatsApp, all in one visit.",
+    link: { href: "https://statictrace.unipact.my/", label: "Visit the Static Trace site" },
+    demo: STATIC_TRACE_DEMO,
   },
   {
     title: "Product videos for a software firm",
+    status: "In development",
     // A 12-second muted clip from the interview, played in place when pressed.
     video: { src: "/work/product-video.mp4", seconds: 12 },
     text: "A run of short social videos explaining a Malaysian software company’s business systems.",
@@ -325,8 +346,8 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
           <div className={styles.pipeline}>
             <h3>More delivered work</h3>
             <ul className={styles.delivered}>
-              {DELIVERED.map(({ title, client, text, note, demo }) => (
-                <li key={title}>
+              {DELIVERED.map(({ title, client, text, note, demo, wide }) => (
+                <li key={title} className={wide ? styles.deliveredWide : undefined}>
                   <div data-unmask>
                     <DemoVideo {...demo} />
                   </div>
@@ -345,20 +366,13 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
           <div className={styles.pipeline}>
             <h3>Also in progress</h3>
             <ul>
-              <li className={styles.pipelineLead}>
-                <div data-unmask>
-                  <DemoVideo {...TUITION.demo} />
-                </div>
-                <div>
-                  <span className={styles.pipelineTag}>In development</span>
-                  <p className={styles.pipelineTitle}>{TUITION.title}</p>
-                  <p className={styles.pipelineText}>{TUITION.text}</p>
-                  <p className={styles.deliveredNote}>{TUITION.note}</p>
-                </div>
-              </li>
-              {PIPELINE.map(({ title, text, image, video }) => (
+              {PIPELINE.map(({ title, status, text, link, demo, image, video }) => (
                 <li key={title} className={image ? styles.pipelineWithShot : undefined}>
-                  {image && video ? (
+                  {demo ? (
+                    <div className={styles.pipelineDemo} data-unmask>
+                      <DemoVideo {...demo} />
+                    </div>
+                  ) : image && video ? (
                     <VideoStill
                       poster={image.src}
                       src={video.src}
@@ -378,9 +392,14 @@ export default function HomePage({ caseStudies = [] }: { caseStudies?: CaseStudy
                       />
                     </div>
                   ) : null}
-                  <span className={styles.pipelineTag}>In development</span>
+                  <span className={styles.pipelineTag}>{status}</span>
                   <p className={styles.pipelineTitle}>{title}</p>
                   <p className={styles.pipelineText}>{text}</p>
+                  {link ? (
+                    <a href={link.href} className={styles.pipelineLink}>
+                      {link.label}
+                    </a>
+                  ) : null}
                 </li>
               ))}
             </ul>
